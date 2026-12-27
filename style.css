@@ -1,0 +1,785 @@
+/* =================================
+   1. GLOBAL DESIGN SETTINGS
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg-color: #080d1b;
+    --surface-color: #111a2e;
+    --surface-hover: #1b2942;
+    --display-color: #080d1b;
+
+    --cyan: #00e5ff;
+    --purple: #a855f7;
+
+    --text-color: #f5f7ff;
+    --muted-color: #8994ad;
+    --border-color: rgba(255, 255, 255, 0.08);
+
+    --accent-text: #080d1b;
+    --panel-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    --popup-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+}
+
+/* =================================
+   2. LIGHT THEME SETTINGS
+================================= */
+
+body.light-theme {
+    --bg-color: #f5f1e9;
+    --surface-color: #fffdf8;
+    --surface-hover: #eee8dc;
+    --display-color: #f0ebe1;
+
+    --text-color: #292b35;
+    --muted-color: #77736c;
+    --border-color: rgba(65, 55, 40, 0.13);
+
+    --accent-text: #080d1b;
+    --panel-shadow: 0 20px 60px rgba(65, 55, 40, 0.10);
+    --popup-shadow: 0 12px 35px rgba(65, 55, 40, 0.16);
+}
+
+/* =================================
+   3. RESET AND BASE STYLES
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* =================================
+   4. MAIN PAGE LAYOUT
+================================= */
+
+.calculator-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+/* =================================
+   5. NOVA BRANDING
+================================= */
+
+.app-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo {
+    position: relative;
+    display: inline-block;
+
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: 9px;
+    line-height: 1.2;
+
+    background: linear-gradient(110deg,
+            #ffffff 5%,
+            #00e5ff 45%,
+            #a855f7 95%);
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-stroke: 1px rgba(6, 79, 87, 0.65);
+    color: transparent;
+
+    filter: drop-shadow(0 0 12px rgba(0, 229, 255, 0.25));
+}
+
+body.light-theme .logo {
+    -webkit-text-stroke: 1px rgba(92, 76, 145, 0.65);
+
+    filter: drop-shadow(0 0 10px rgba(92, 76, 145, 0.20));
+}
+
+.app-header p {
+    margin-top: 10px;
+    color: var(--muted-color);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* =================================
+   6. CALCULATOR PANEL
+================================= */
+
+.calculator {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    padding: 25px;
+
+    background: var(--surface-color);
+    border: 1px solid rgba(0, 229, 255, 0.20);
+    border-radius: 24px;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.4),
+        0 0 25px rgba(0, 229, 255, 0.06);
+
+    backdrop-filter: blur(18px);
+
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+body.light-theme .calculator {
+    background: #fffdf8;
+    border: 1px solid #e5dac8;
+    box-shadow:
+        0 20px 60px rgba(80, 65, 45, 0.10),
+        0 0 20px rgba(168, 85, 247, 0.025);
+}
+
+/* =================================
+   7. CALCULATOR HEADER
+================================= */
+
+.calculator-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.calculator-header h2 {
+    color: var(--text-color);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* Header Action Buttons */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#theme-toggle,
+#history-toggle {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    background: var(--surface-color);
+    color: var(--text-color);
+    font-size: 19px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+#theme-toggle:hover,
+#history-toggle:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    background: var(--surface-hover);
+    transform: translateY(-2px);
+}
+
+/* =================================
+   8. MODE SELECTOR
+================================= */
+
+.mode-selector {
+    display: flex;
+    gap: 8px;
+    padding: 5px;
+    margin-bottom: 20px;
+
+    background: var(--display-color);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+}
+
+.mode-btn {
+    flex: 1;
+    padding: 11px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted-color);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.mode-btn:hover {
+    color: var(--text-color);
+    background: rgba(128, 128, 128, 0.08);
+}
+
+.mode-btn.active {
+    color: var(--accent-text);
+    background: linear-gradient(110deg, var(--cyan), #7c7cff);
+    box-shadow: 0 4px 15px rgba(0, 229, 255, 0.2);
+}
+
+/* =================================
+   9. CALCULATOR DISPLAY
+================================= */
+
+.display {
+    width: 100%;
+    height: 115px;
+    padding: 20px;
+    margin-bottom: 20px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+
+    background: var(--display-color);
+    border: 1px solid rgba(0, 229, 255, 0.18);
+    border-radius: 16px;
+
+    overflow: hidden;
+    transition: background 0.3s ease;
+}
+
+body.light-theme .display {
+    background: #f4efe5;
+    border: 1px solid #e5dac8;
+}
+
+/* Current Expression */
+
+#expression {
+    width: 100%;
+    min-height: 24px;
+    color: var(--muted-color);
+    font-size: 14px;
+    text-align: right;
+    word-break: break-all;
+    margin-bottom: 10px;
+}
+
+/* Final Result */
+
+#result {
+    width: 100%;
+    color: var(--text-color);
+    font-size: 36px;
+    font-weight: 700;
+    text-align: right;
+    line-height: 1.2;
+    word-break: break-all;
+    text-shadow: 0 0 18px rgba(0, 229, 255, 0.12);
+}
+
+/* Cyan Highlight */
+
+#result.highlight {
+    color: var(--cyan);
+    text-shadow: 0 0 12px rgba(0, 229, 255, 0.35);
+}
+
+/* =================================
+   10. RESULT ROW AND COPY BUTTON
+================================= */
+
+.result-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+#copy-result {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--surface-color);
+    color: var(--muted-color);
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+#copy-result:hover {
+    color: var(--cyan);
+    border-color: var(--cyan);
+    background: var(--surface-hover);
+}
+
+#copy-result.copied {
+    color: var(--cyan);
+    border-color: var(--cyan);
+    background: rgba(0, 229, 255, 0.12);
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.15);
+}
+
+/* =================================
+   11. CALCULATOR BUTTON GRID
+================================= */
+
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    width: 100%;
+}
+
+.calc-btn {
+    height: 58px;
+    border: 1px solid rgba(0, 229, 255, 0.12);
+    border-radius: 14px;
+    background: var(--surface-color);
+    color: var(--text-color);
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.calc-btn:hover {
+    background: var(--surface-hover);
+    border-color: rgba(0, 229, 255, 0.5);
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 6px 18px rgba(0, 229, 255, 0.08),
+        0 0 8px rgba(0, 229, 255, 0.04);
+}
+
+.calc-btn:active {
+    transform: scale(0.96);
+}
+
+/* Operator Buttons */
+
+.calc-btn.operator {
+    color: var(--cyan);
+    background: rgba(0, 229, 255, 0.07);
+    border-color: rgba(0, 229, 255, 0.15);
+}
+
+.calc-btn.operator:hover {
+    background: rgba(0, 229, 255, 0.15);
+    border-color: var(--cyan);
+}
+
+/* Function Buttons */
+
+.calc-btn.function {
+    color: var(--purple);
+    background: rgba(168, 85, 247, 0.08);
+    border-color: rgba(168, 85, 247, 0.2);
+}
+
+.calc-btn.function:hover {
+    background: rgba(168, 85, 247, 0.16);
+    border-color: var(--purple);
+}
+
+/* Equals Button */
+
+.calc-btn.equals {
+    color: var(--accent-text);
+    background: linear-gradient(110deg, var(--cyan), #7c7cff);
+    border: none;
+    font-weight: 700;
+}
+
+.calc-btn.equals:hover {
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+    transform: translateY(-3px);
+}
+
+/* Keyboard Focus */
+
+.calc-btn:focus-visible,
+.mode-btn:focus-visible,
+#theme-toggle:focus-visible,
+#history-toggle:focus-visible,
+#copy-result:focus-visible,
+#clear-history:focus-visible,
+#close-history:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+/* =================================
+   12. HISTORY POPUP
+================================= */
+
+.history-popup {
+    position: absolute;
+    top: 75px;
+    right: 25px;
+
+    width: 280px;
+    max-height: 320px;
+    padding: 18px;
+
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+
+    box-shadow: var(--popup-shadow);
+    z-index: 10;
+    overflow-y: auto;
+}
+
+.history-popup[hidden] {
+    display: none;
+}
+
+.history-popup:not([hidden]) {
+    animation: historyOpen 0.22s ease-out;
+}
+
+@keyframes historyOpen {
+    from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* History Header */
+
+.history-popup-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.history-popup-header h3 {
+    font-size: 16px;
+    color: var(--text-color);
+}
+
+.history-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* History Controls */
+
+#clear-history,
+#close-history {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+#clear-history {
+    color: var(--cyan);
+    font-size: 12px;
+}
+
+#close-history {
+    color: var(--muted-color);
+    font-size: 22px;
+}
+
+#clear-history:hover,
+#close-history:hover {
+    color: var(--purple);
+}
+
+/* Empty History */
+
+.empty-history {
+    color: var(--muted-color);
+    font-size: 13px;
+    text-align: center;
+    padding: 20px 0;
+}
+
+/* History Entries */
+
+.history-item {
+    padding: 12px;
+    margin-bottom: 9px;
+    background: var(--surface-hover);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    transition: border-color 0.2s ease;
+}
+
+.history-item:hover {
+    border-color: rgba(0, 229, 255, 0.4);
+}
+
+.history-item p {
+    color: var(--muted-color);
+    font-size: 12px;
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+}
+
+.history-item strong {
+    display: block;
+    color: var(--cyan);
+    font-size: 16px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* History Scrollbar */
+
+#history-list {
+    max-height: 230px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+#history-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+#history-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#history-list::-webkit-scrollbar-thumb {
+    background: rgba(0, 229, 255, 0.3);
+    border-radius: 10px;
+}
+
+#history-list::-webkit-scrollbar-thumb:hover {
+    background: var(--cyan);
+}
+
+/* =================================
+   13. RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 480px) {
+
+    .calculator-container {
+        padding: 25px 15px;
+    }
+
+    .logo {
+        font-size: 40px;
+        letter-spacing: 7px;
+    }
+
+    .calculator {
+        padding: 18px;
+        border-radius: 20px;
+    }
+
+    .calc-btn {
+        height: 52px;
+        font-size: 15px;
+    }
+
+    #result {
+        font-size: 30px;
+    }
+
+    .history-popup {
+        right: 12px;
+        top: 70px;
+        width: min(280px, calc(100% - 24px));
+        max-height: 280px;
+    }
+
+    .history-popup-header h3 {
+        font-size: 15px;
+    }
+
+    .history-item {
+        padding: 10px;
+    }
+}
+
+/* =================================
+   LIGHT MODE BUTTON STYLING
+================================= */
+
+body.light-theme .calc-btn {
+    background: #fffdf8;
+    border-color: #e8dfd0;
+    color: #292b35;
+}
+
+body.light-theme .calc-btn:hover {
+    background: #eee8dc;
+    border-color: var(--cyan);
+    box-shadow: 0 6px 18px rgba(0, 150, 170, 0.10);
+}
+
+body.light-theme .calc-btn.operator {
+    background: #e5f7f8;
+    color: #087f91;
+    border-color: #c5e9ec;
+}
+
+body.light-theme .calc-btn.function {
+    background: #f1eafa;
+    color: #8241b8;
+    border-color: #e2d1f3;
+}
+
+/* Restore Equals Button in Light Mode */
+
+body.light-theme .calc-btn.equals {
+    color: #080d1b;
+    background: linear-gradient(110deg, #00e5ff, #7c7cff);
+    border: none;
+    font-weight: 700;
+}
+
+body.light-theme .calc-btn.equals:hover {
+    background: linear-gradient(110deg, #00e5ff, #7c7cff);
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+    transform: translateY(-3px);
+}
+
+/* Active Mode Button - Light Theme */
+
+body.light-theme .mode-btn.active {
+    color: #080d1b;
+    background: linear-gradient(110deg, #00e5ff, #7c7cff);
+    box-shadow: 0 4px 15px rgba(0, 150, 170, 0.18);
+}
+
+/* History Popup - Light Theme */
+
+body.light-theme .history-popup {
+    background: #fffdf8;
+    border: 1px solid #e8dfd0;
+    box-shadow: 0 12px 35px rgba(80, 65, 45, 0.14);
+}
+
+body.light-theme .history-item {
+    background: #f4efe5;
+    border-color: #e8dfd0;
+}
+
+body.light-theme .history-item:hover {
+    border-color: var(--cyan);
+}
+
+body.light-theme .history-item strong {
+    color: #087f91;
+}
+
+/* Header Icons - Light Theme */
+
+body.light-theme #theme-toggle,
+body.light-theme #history-toggle {
+    background: #fffdf8;
+    border-color: #e8dfd0;
+    color: #55566a;
+}
+
+body.light-theme #theme-toggle:hover,
+body.light-theme #history-toggle:hover {
+    background: #eee8dc;
+    border-color: var(--cyan);
+    color: #087f91;
+    transform: translateY(-2px);
+}
+
+/* Copy Button - Light Theme */
+
+body.light-theme #copy-result {
+    background: #fffdf8;
+    border-color: #e8dfd0;
+    color: #77736c;
+}
+
+body.light-theme #copy-result:hover {
+    background: #eee8dc;
+    border-color: var(--cyan);
+    color: #087f91;
+}
+
+body.light-theme #copy-result.copied {
+    background: #e5f7f8;
+    border-color: #00a9bd;
+    color: #087f91;
+}
+
+/* Light Mode - Button Hover Effects */
+
+body.light-theme .calc-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(80, 65, 45, 0.08);
+}
+
+body.light-theme .calc-btn.operator:hover {
+    background: #d5f0f2;
+    border-color: #00a9bd;
+}
+
+body.light-theme .calc-btn.function:hover {
+    background: #e8dcf5;
+    border-color: #a855f7;
+}
+
+/* Light Mode Background Only */
+
+body.light-theme {
+    background: linear-gradient(135deg,
+            #f5f1e9 0%,
+            #eee8dc 50%,
+            #f8f5ef 100%);
+}
+
+/* Smooth Theme Transitions */
+
+.calculator,
+.display,
+.mode-selector,
+.calc-btn,
+.history-popup,
+.history-item,
+#theme-toggle,
+#history-toggle,
+#copy-result {
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.25s ease;
+}
+
+/* Scientific Mode Button Layout */
+
+#button-grid .calc-btn {
+    min-width: 0;
+    padding-left: 4px;
+    padding-right: 4px;
+}

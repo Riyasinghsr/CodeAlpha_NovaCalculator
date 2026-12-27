@@ -66,6 +66,37 @@ CodeAlpha_NovaCalculator/
     ├── Nova-Light-Standard-Preview.png
     └── Nova-Light-Scientific-Preview.png
 ```
+---
+
+## 📸 Screenshots & Preview
+
+Explore NOVA in both themes and calculator modes.
+
+### 🌙 Dark Mode
+
+<table>
+  <tr>
+    <td align="center"><strong>Standard Mode</strong></td>
+    <td align="center"><strong>Scientific Mode</strong></td>
+  </tr>
+  <tr>
+    <td><img src="screenshots/Nova-Dark-Standard-Preview.png" alt="NOVA Dark Standard" width="100%"></td>
+    <td><img src="screenshots/Nova-Dark-Scientific-Preview.png" alt="NOVA Dark Scientific" width="100%"></td>
+  </tr>
+</table>
+
+### ☀️ Light Mode
+
+<table>
+  <tr>
+    <td align="center"><strong>Standard Mode</strong></td>
+    <td align="center"><strong>Scientific Mode</strong></td>
+  </tr>
+  <tr>
+    <td><img src="screenshots/Nova-Light-Standard-Preview.png" alt="NOVA Light Standard" width="100%"></td>
+    <td><img src="screenshots/Nova-Light-Scientific-Preview.png" alt="NOVA Light Scientific" width="100%"></td>
+  </tr>
+</table>
 
 ---
 
@@ -101,21 +132,8 @@ Developed as part of the **CodeAlpha Frontend Development Internship**.
 *B.Sc. Information Technology Student*
 
 ---
-## 📸 Screenshots & Preview
 
-Explore NOVA in both themes and calculator modes.
-
-### 🌙 Dark Mode
-
-\<table>   \<tr>     \<td align="center">\<strong>Standard Mode\</strong>\</td>     \<td align="center">\<strong>Scientific Mode\</strong>\</td>   \</tr>   \<tr>     \<td>\<img src="Nova-Dark-Standard-Preview\.png" alt="NOVA Dark Standard" width="100%">\</td>     \<td>\<img src="Nova-Dark-Scientific-Preview\.png" alt="NOVA Dark Scientific" width="100%">\</td>   \</tr> \</table>
-
-### ☀️ Light Mode
-
-\<table>   \<tr>     \<td align="center">\<strong>Standard Mode\</strong>\</td>     \<td align="center">\<strong>Scientific Mode\</strong>\</td>   \</tr>   \<tr>     \<td>\<img src="Nova-Light-Standard-Preview\.png" alt="NOVA Light Standard" width="100%">\</td>     \<td>\<img src="Nova-Light-Scientific-Preview\.png" alt="NOVA Light Scientific" width="100%">\</td>   \</tr> \</table>
-
----
-
-### NOVA
-*Designed with precision. Powered by possibility.*
-
+<div align="center">
+  <h3>NOVA</h3>
+  <p><em>Designed with precision. Powered by possibility.</em></p>
 </div>

@@ -68,6 +68,25 @@ CodeAlpha_NovaCalculator/
 ```
 ---
 
+## 🚀 Getting Started
+
+Run NOVA locally in just a few steps:
+
+1. Clone or download this repository.
+2. Open the project folder in your preferred code editor.
+3. Open `index.html` in your web browser.
+4. Select Standard or Scientific mode and start calculating!
+
+---
+
+## 🎯 Project Objective
+
+This project was developed to strengthen practical frontend development skills through the creation of an interactive, user-friendly web application.
+
+It demonstrates the use of core web technologies, responsive design principles, JavaScript functionality, and user interface development.
+
+---
+
 ## 📸 Screenshots & Preview
 
 Explore NOVA in both themes and calculator modes.
@@ -97,25 +116,6 @@ Explore NOVA in both themes and calculator modes.
     <td><img src="screenshots/Nova-Light-Scientific-Preview.png" alt="NOVA Light Scientific" width="100%"></td>
   </tr>
 </table>
-
----
-
-## 🚀 Getting Started
-
-Run NOVA locally in just a few steps:
-
-1. Clone or download this repository.
-2. Open the project folder in your preferred code editor.
-3. Open `index.html` in your web browser.
-4. Select Standard or Scientific mode and start calculating!
-
----
-
-## 🎯 Project Objective
-
-This project was developed to strengthen practical frontend development skills through the creation of an interactive, user-friendly web application.
-
-It demonstrates the use of core web technologies, responsive design principles, JavaScript functionality, and user interface development.
 
 ---
 

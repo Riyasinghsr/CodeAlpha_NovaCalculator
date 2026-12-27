@@ -103,28 +103,15 @@ Developed as part of the **CodeAlpha Frontend Development Internship**.
 ---
 ## 📸 Screenshots & Preview
 
-Take a look at NOVA across its different themes and calculator modes.
+Explore NOVA in both themes and calculator modes.
 
 ### 🌙 Dark Mode
 
-**Standard Calculator**
-
-![NOVA Dark Standard](Nova-Dark-Standard-Preview.png)
-
-**Scientific Calculator**
-
-![NOVA Dark Scientific](Nova-Dark-Scientific-Preview.png)
+\<table>   \<tr>     \<td align="center">\<strong>Standard Mode\</strong>\</td>     \<td align="center">\<strong>Scientific Mode\</strong>\</td>   \</tr>   \<tr>     \<td>\<img src="Nova-Dark-Standard-Preview\.png" alt="NOVA Dark Standard" width="100%">\</td>     \<td>\<img src="Nova-Dark-Scientific-Preview\.png" alt="NOVA Dark Scientific" width="100%">\</td>   \</tr> \</table>
 
 ### ☀️ Light Mode
 
-**Standard Calculator**
-
-![NOVA Light Standard](Nova-Light-Standard-Preview.png)
-
-**Scientific Calculator**
-
-![NOVA Light Scientific](Nova-Light-Scientific-Preview.png)
-<div align="center">
+\<table>   \<tr>     \<td align="center">\<strong>Standard Mode\</strong>\</td>     \<td align="center">\<strong>Scientific Mode\</strong>\</td>   \</tr>   \<tr>     \<td>\<img src="Nova-Light-Standard-Preview\.png" alt="NOVA Light Standard" width="100%">\</td>     \<td>\<img src="Nova-Light-Scientific-Preview\.png" alt="NOVA Light Scientific" width="100%">\</td>   \</tr> \</table>
 
 ---
 
